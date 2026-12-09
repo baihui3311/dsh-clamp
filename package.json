@@ -1,0 +1,46 @@
+{
+  "name": "dsh-plugin-m10-clamp-personal",
+  "version": "0.1.1",
+  "private": false,
+  "engines": {
+    "node": ">=22.13.0",
+    "dsh": ">=0.2.0-rc.2"
+  },
+  "description": "AI工装夹具管理·个人版：node:sqlite 本地库、零外部依赖、单人离线、局域网多端。",
+  "keywords": [
+    "dsh-clamp",
+    "dsh-plugin",
+    "deepseek-harness",
+    "clamp-management"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./server/index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  },
+  "files": [
+    "client.js",
+    "server/",
+    "locale/",
+    "scripts/",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md"
+  ],
+  "dependencies": {}
+}
