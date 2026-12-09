@@ -515,7 +515,9 @@ export function createRoutes(adapter, prefix = '/m10-clamp-personal/api', operat
 
   routes[`${prefix}/report`] = async (req, res) => {
     const b = await readBody(req)
-    return json(res, 200, runReport(adapter.db, String(b.strFunc || ''), b.filterForm || {}))
+    // dtfilter = 前端 ReportView 契约键（{关键字: 值}，对齐企业版 /report）；filterForm 为旧兼容键。
+    // 缺此兼容则报表「查询/应用筛选」的条件会被丢弃（前端只发 dtfilter）。同检具 v0.1.2 口径。
+    return json(res, 200, runReport(adapter.db, String(b.strFunc || ''), b.dtfilter || b.filterForm || {}))
   }
 
   routes[`${prefix}/reportdetail`] = async (req, res) => {
